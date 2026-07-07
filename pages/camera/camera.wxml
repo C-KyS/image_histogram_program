@@ -1,0 +1,31 @@
+<!-- pages/camera/camera.wxml — 实时相机直方图 -->
+<view class="camera-page">
+  <view wx:if="{{error}}" class="error-wrap">
+    <text class="error-text">相机错误：{{error}}</text>
+  </view>
+
+  <block wx:else>
+    <camera
+      class="camera-view"
+      device-position="back"
+      flash="off"
+      frame-size="medium"
+      bindinitdone="onCameraInit"
+      binderror="onCameraError"
+    />
+
+    <view wx:if="{{!ready}}" class="loading-wrap">
+      <text class="loading-text">相机初始化中…</text>
+    </view>
+
+    <view class="overlay">
+      <view class="overlay-header">
+        <text class="overlay-title">实时灰度直方图</text>
+        <text class="overlay-ms">核心 {{elapsedMs}} ms</text>
+      </view>
+      <view class="hist-wrap">
+        <canvas type="2d" id="histCanvas" class="hist-canvas"></canvas>
+      </view>
+    </view>
+  </block>
+</view>

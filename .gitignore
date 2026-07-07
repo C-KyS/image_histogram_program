@@ -1,0 +1,25 @@
+# WeChat Mini Program local files
+project.private.config.json
+miniprogram_npm/
+node_modules/
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Build / package artifacts
+*.wxapkg
+*.tmp
+*.temp

@@ -1,0 +1,74 @@
+<!-- pages/index/index.wxml — 主页界面（对应 home_page.dart） -->
+<view class="container">
+  <view class="section-title">原图预览</view>
+  <view class="preview-box">
+    <image wx:if="{{previewSrc}}" class="preview-img" src="{{previewSrc}}" mode="aspectFit" />
+    <text wx:else class="preview-hint">{{previewHint}}</text>
+  </view>
+
+  <view class="btn-row">
+    <button type="primary" bindtap="onPickAlbum" disabled="{{processing}}">相册选择</button>
+    <button type="default" bindtap="onPickCamera" disabled="{{processing}}">拍照</button>
+  </view>
+
+  <view class="btn-row">
+    <button type="default" bindtap="onSynthetic" disabled="{{processing}}">内置渐变图（基准）</button>
+    <button type="default" bindtap="onAssetSample" disabled="{{processing}}">内置真实样张</button>
+  </view>
+
+  <button class="btn-full" type="default" bindtap="onComparison" disabled="{{processing || comparing}}">
+    三实现性能对比（标量 / 多线程 / NEON）
+  </button>
+
+  <button class="btn-full btn-camera" type="primary" bindtap="onOpenCamera">
+    实时相机直方图
+  </button>
+
+  <view wx:if="{{processing || comparing}}" class="loading">
+    {{comparing ? '对比测试中…' : '计算中…'}}
+  </view>
+
+  <view wx:if="{{error}}" class="error-card">出错：{{error}}</view>
+
+  <view wx:if="{{comparison}}" class="card comparison-card">
+    <view class="comparison-title">三实现性能对比（内置渐变图 3000×2000）</view>
+    <view class="comparison-table">
+      <view class="comparison-row comparison-header">
+        <text class="col-name">实现</text>
+        <text class="col-ms">耗时</text>
+        <text class="col-speed">加速比</text>
+        <text class="col-prec">精度</text>
+      </view>
+      <view wx:for="{{comparison}}" wx:key="name" class="comparison-row">
+        <text class="col-name">{{item.name}}</text>
+        <text class="col-ms">{{item.elapsedStr}} ms</text>
+        <text class="col-speed">{{item.speedupStr}}×</text>
+        <text class="col-prec">{{item.precision}}</text>
+      </view>
+    </view>
+    <view class="comparison-note">
+      加速比相对单线程标量；NEON 用 float32 向量化，个别 bin 有 ±1 舍入差（性能/精度权衡）。
+    </view>
+  </view>
+
+  <block wx:if="{{hasResult}}">
+    <view class="section-title">灰度直方图（256×100 黑白）</view>
+    <view class="hist-wrap">
+      <canvas type="2d" id="histCanvas" class="hist-canvas"></canvas>
+    </view>
+
+    <view class="card metrics">
+      <view class="metric-row">
+        <text>核心耗时（统计+归一化）：</text>
+        <text class="metric-ms {{pass ? 'pass' : 'fail'}}">{{elapsedMs}} ms</text>
+      </view>
+      <view class="metric-row">
+        <text class="{{pass ? 'pass' : 'fail'}}">{{pass ? '✓ 达标（≤ 300ms）' : '✗ 超标（> 300ms）'}}</text>
+      </view>
+      <view class="divider"></view>
+      <text>图像尺寸：{{imgW}} × {{imgH}}（{{mp}} MP）</text>
+    </view>
+  </block>
+
+  <canvas type="2d" id="offscreen" class="offscreen-canvas"></canvas>
+</view>

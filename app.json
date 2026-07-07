@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/camera/camera"
+  ],
+  "window": {
+    "navigationBarTitleText": "图像直方图 · 性能测试",
+    "navigationBarBackgroundColor": "#3F51B5",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "permission": {
+    "scope.camera": {
+      "desc": "用于实时相机灰度直方图"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}

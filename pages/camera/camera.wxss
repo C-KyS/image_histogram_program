@@ -1,0 +1,71 @@
+.camera-page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  overflow: hidden;
+}
+
+.camera-view {
+  width: 100%;
+  height: 100%;
+}
+
+.loading-wrap,
+.error-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-text,
+.error-text {
+  color: #fff;
+  font-size: 30rpx;
+  padding: 48rpx;
+  text-align: center;
+}
+
+.overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 24rpx;
+}
+
+.overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.overlay-title {
+  color: #fff;
+  font-weight: bold;
+  font-size: 30rpx;
+}
+
+.overlay-ms {
+  color: #b9f6ca;
+  font-weight: bold;
+  font-size: 28rpx;
+}
+
+.hist-wrap {
+  background: #fff;
+  aspect-ratio: 256 / 100;
+}
+
+.hist-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
